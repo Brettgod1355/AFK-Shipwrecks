@@ -842,8 +842,8 @@ public class AfkSalvagingPlugin extends Plugin
 			session.extractorUsed(client.getTickCount());
 			return;
 		}
-		// Crewmates bank the hold at a dock with a deposit box (owner, 2026-10-08; the Sailing plugin's #180). The option's exact wording is unconfirmed, so any "bank" option about
-		// cargo counts.
+		// Crewmates bank the hold at a dock with a deposit box (owner, 2026-10-08; the Sailing plugin's #180). The
+		// option's exact wording is unconfirmed, so any "bank" option about cargo counts.
 		if (option.startsWith("bank") && (option.contains("cargo") || target.contains("cargo")))
 		{
 			session.holdBanked();
