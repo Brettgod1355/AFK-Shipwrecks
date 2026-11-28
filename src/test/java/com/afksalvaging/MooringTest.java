@@ -15,7 +15,6 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -24,17 +23,9 @@ public class MooringTest
 	@Test
 	public void everyDockOnTheMapIsListedOnce()
 	{
-		// RuneLite's World Map plugin draws 61 mooring icons (1.13.1); the bank boat is the one entry that is no dock.
-		int docks = 0;
-		for (Mooring dock : Mooring.values())
-		{
-			if (dock.isDock())
-			{
-				docks++;
-			}
-		}
-		assertEquals(61, docks);
-		assertEquals(62, Mooring.values().length);
+		// RuneLite's World Map plugin draws 61 mooring icons (1.13.1). The bank boat is gone since 2.5.1: it banks
+		// the player's items, never the hold (issue #23).
+		assertEquals(61, Mooring.values().length);
 		Set<String> names = new HashSet<>();
 		Set<WorldPoint> points = new HashSet<>();
 		for (Mooring dock : Mooring.values())
@@ -53,10 +44,6 @@ public class MooringTest
 		// Out at the Unkah Barracuda spot, the ruins are the nearest dock.
 		assertEquals(Mooring.RUINS_OF_UNKAH, Mooring.nearest(SalvagingSpot.BARRACUDA_UNKAH.getPoint()));
 		assertNull(Mooring.nearest((WorldPoint) null));
-		// Alongside the bank boat it is still never the nearest dock: there is nowhere to step off.
-		WorldPoint besideBankBoat = new WorldPoint(2250, 2537, 0);
-		assertNotEquals(Mooring.BANK_BOAT, Mooring.nearest(besideBankBoat));
-		assertNotEquals(Mooring.BANK_BOAT, Mooring.nearestUsable(besideBankBoat, 99, quest -> QuestState.FINISHED));
 	}
 
 	@Test
@@ -121,14 +108,24 @@ public class MooringTest
 				ports++;
 			}
 		}
-		assertEquals("the wiki's Bank deposit box column, 2026-10-03, plus the bank boat", 22, ports);
+		assertEquals("the wiki's Bank deposit box column, 2026-10-03", 21, ports);
 		assertTrue(Mooring.PORT_SARIM.banksCargo());
 		assertTrue(Mooring.ETCETERIA.banksCargo());
 		assertTrue("an island with a bank is still not a port", !Mooring.RELLEKKA.banksCargo());
 		assertTrue(!Mooring.WYRMSCRAIG_CAVERN.banksCargo());
-		// The bank boat banks the hold but is no dock: never the nearest dock you can use.
-		assertTrue(Mooring.BANK_BOAT.banksCargo());
-		assertTrue(!Mooring.BANK_BOAT.isDock());
-		assertTrue(Mooring.RELLEKKA.isDock());
+		// Issue #23: beside the bank boat in the Barracuda Belt, the hold's nearest banking dock is Deepfin Point (the
+		// player's answer), not the bank boat, which banks only the player's own items.
+		WorldPoint besideBankBoat = new WorldPoint(2250, 2537, 0);
+		Mooring port = null;
+		int best = Integer.MAX_VALUE;
+		for (Mooring mooring : Mooring.values())
+		{
+			if (mooring.banksCargo() && mooring.tilesFrom(besideBankBoat) < best)
+			{
+				port = mooring;
+				best = mooring.tilesFrom(besideBankBoat);
+			}
+		}
+		assertEquals(Mooring.DEEPFIN_POINT, port);
 	}
 }

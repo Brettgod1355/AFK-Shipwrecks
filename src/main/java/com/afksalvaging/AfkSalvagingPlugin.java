@@ -842,8 +842,7 @@ public class AfkSalvagingPlugin extends Plugin
 			session.extractorUsed(client.getTickCount());
 			return;
 		}
-		// Crewmates bank the hold at a dock with a deposit box, and at the bank boat (owner, 2026-10-08; the
-		// Sailing plugin's #180). The option's exact wording is unconfirmed, so any "bank" option about
+		// Crewmates bank the hold at a dock with a deposit box (owner, 2026-10-08; the Sailing plugin's #180). The option's exact wording is unconfirmed, so any "bank" option about
 		// cargo counts.
 		if (option.startsWith("bank") && (option.contains("cargo") || target.contains("cargo")))
 		{
@@ -1196,10 +1195,9 @@ public class AfkSalvagingPlugin extends Plugin
 			spotsPanel.setPosition(in.playerPoint);
 			updateSeaDistances(in.playerPoint);
 			ToIntFunction<Mooring> toAny = dockDistance(in.playerPoint);
-			// Two answers (owner, 2026-10-03): the nearest dock you can step off at, and the nearest place
-			// the hold gets banked, a dock where the crew bank it as you step off or the bank boat.
-			ToIntFunction<Mooring> toDock = toAny == null ? null
-				: dock -> dock.isDock() ? toAny.applyAsInt(dock) : Integer.MAX_VALUE;
+			// Two answers (owner, 2026-10-03): the nearest dock you can step off at, and the nearest dock where
+			// the crew bank the hold as you step off.
+			ToIntFunction<Mooring> toDock = toAny;
 			ToIntFunction<Mooring> toPort = toAny == null ? null
 				: dock -> dock.banksCargo() ? toAny.applyAsInt(dock) : Integer.MAX_VALUE;
 			Mooring nearest = Mooring.nearest(toDock);

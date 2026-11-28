@@ -905,7 +905,7 @@ public final class AfkSession
 	}
 
 	/**
-	 * A crewmate at a dock (or the bank boat) was asked to bank the hold's cargo (owner, 2026-10-08; the
+	 * A crewmate at a dock was asked to bank the hold's cargo (owner, 2026-10-08; the
 	 * Sailing plugin's #180). The hold is taken as emptied, as an estimate until it is next opened.
 	 */
 	public void holdBanked()

@@ -85,14 +85,7 @@ public enum Mooring
 	DRUMSTICK_ISLE("Drumstick Isle", 2150, 3530, 79, null, false, null),
 	WEISS("Weiss", 2860, 3972, 80, Quest.MAKING_FRIENDS_WITH_MY_ARM, true, null),
 	BRITTLE_ISLE("Brittle Isle", 1954, 4056, 81, null, false, null),
-	GRIMSTONE("Grimstone", 2927, 4056, 87, null, false, null),
-	/**
-	 * Not a dock: the banking vessel in the Barracuda Belt, banked at from your own deck. Its position
-	 * is not in the map data (it is a ship), so it is triangulated from the distances the wiki gives
-	 * to seven docks (Bank boat page, 2026-10-03), to within about ten tiles; the Barracuda Belt needs
-	 * level 57 Sailing (Shrouded Ocean page).
-	 */
-	BANK_BOAT("Bank boat", 2249, 2537, 57, null, false, "you bank from your deck; there is no dock");
+	GRIMSTONE("Grimstone", 2927, 4056, 87, null, false, null);
 
 	private final String displayName;
 	private final WorldPoint point;
@@ -111,13 +104,7 @@ public enum Mooring
 	private static final Set<Mooring> BANKS_CARGO = Collections.unmodifiableSet(EnumSet.of(
 		PORT_SARIM, THE_PANDEMONIUM, LANDS_END, PORT_PISCARILLIUS, CATHERBY, ARDOUGNE, PORT_KHAZARD,
 		CIVITAS_ILLA_FORTIS, CORSAIR_COVE, ALDARIN, RUINS_OF_UNKAH, VOID_KNIGHTS_OUTPOST, PORT_ROBERTS, RED_ROCK,
-		ETCETERIA, DEEPFIN_POINT, JATIZSO, NEITIZNOT, PRIFDDINAS, PISCATORIS, LUNAR_ISLE, BANK_BOAT));
-
-	/**
-	 * Places in the list that are not docks: the bank boat is banked at from your own deck and
-	 * cannot be boarded or stepped off onto, so it is never "the nearest dock you can use".
-	 */
-	private static final Set<Mooring> NOT_A_DOCK = Collections.unmodifiableSet(EnumSet.of(BANK_BOAT));
+		ETCETERIA, DEEPFIN_POINT, JATIZSO, NEITIZNOT, PRIFDDINAS, PISCATORIS, LUNAR_ISLE));
 
 	/**
 	 * @param sailingLevel  Sailing level to disembark here, not boostable (wiki: Mooring point)
@@ -182,8 +169,7 @@ public enum Mooring
 	/** The nearest dock the player can disembark at, or null when none is. */
 	public static Mooring nearestUsable(WorldPoint from, int realSailingLevel, Function<Quest, QuestState> questState)
 	{
-		return nearestUsable(from == null ? null : mooring -> mooring.isDock() ? mooring.tilesFrom(from) : Integer.MAX_VALUE,
-			realSailingLevel, questState);
+		return nearestUsable(from == null ? null : mooring -> mooring.tilesFrom(from), realSailingLevel, questState);
 	}
 
 	/**
@@ -215,16 +201,13 @@ public enum Mooring
 		return displayName;
 	}
 
-	/** Whether the hold can be banked here: a dock where the crew bank it as the player steps off, or the bank boat. */
+	/**
+	 * Whether the crew bank the hold here as the player steps off. Not the bank boat: it banks the player's own items,
+	 * never the hold's (issue #23, 2026-11-26; the owner confirmed it in game), so it is no longer listed at all.
+	 */
 	public boolean banksCargo()
 	{
 		return BANKS_CARGO.contains(this);
-	}
-
-	/** Whether the player can disembark here at all. */
-	public boolean isDock()
-	{
-		return !NOT_A_DOCK.contains(this);
 	}
 
 	/** The mooring in the top-level world. */
@@ -245,7 +228,7 @@ public enum Mooring
 	/** The dock nearest a point, or null when there is no point. */
 	public static Mooring nearest(WorldPoint from)
 	{
-		return nearest(from == null ? null : mooring -> mooring.isDock() ? mooring.tilesFrom(from) : Integer.MAX_VALUE);
+		return nearest(from == null ? null : mooring -> mooring.tilesFrom(from));
 	}
 
 	/** The nearest dock by the caller's measure, docks at {@link Integer#MAX_VALUE} never chosen; null when there is none. */

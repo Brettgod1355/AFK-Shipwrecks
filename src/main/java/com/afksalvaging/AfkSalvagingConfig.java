@@ -1078,7 +1078,7 @@ public interface AfkSalvagingConfig extends Config
 		name = "Show nearest docks",
 		description = "Name the nearest dock you can use and the nearest dock where<br>"
 			+ "your crew bank the hold as you step off (a dock with a bank<br>"
-			+ "deposit box, or the bank boat) at the top of the sidebar,<br>"
+			+ "deposit box) at the top of the sidebar,<br>"
 			+ "each with buttons to show it on the world map and to route<br>"
 			+ "there with the Shortest Path plugin.",
 		section = SIDEBAR,
