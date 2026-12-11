@@ -40,12 +40,17 @@ public class HubRulesTest
 		{"Class\\.forName\\(", "reflection is forbidden (Hub wiki)"},
 		{"\\.getDeclared(Method|Field|Constructor)s?\\(", "reflection is forbidden (Hub wiki)"},
 		{"\\.getMethod\\(", "reflection is forbidden (Hub wiki)"},
-		{"\\bTypeToken\\b", "Gson TypeToken is reflection (reviewer, plugin-hub#16712)"},
 		{"Thread\\.sleep\\(", "Thread.sleep is not allowed; use a scheduled executor (reviewer, plugin-hub#16712)"},
 		{"\\.interrupt\\(\\)", "Thread.interrupt is not allowed (reviewer, plugin-hub#16712)"},
 		{"awaitTermination\\(", "never block in shutDown; use shutdownNow (Hub AGENTS.md)"},
 		{"java\\.awt\\.Desktop", "use LinkBrowser, not Desktop (reviewer, plugin-hub#16712)"},
 		{"KeyboardFocusManager", "KeyboardFocusManager is not allowed (reviewer, plugin-hub#17279)"},
+		{"java\\.awt\\.Robot\\b|\\bnew\\s+Robot\\(", "no injected input: java.awt.Robot is not allowed (Hub wiki, 2026-11-10)"},
+		{"java\\.lang\\.management", "java.lang.management is not allowed (Hub wiki, 2026-11-23)"},
+		{"com\\.sun\\.jna", "JNA is not allowed (Hub wiki, 2026-10-05)"},
+		{"LinkBrowser\\.open\\(", "LinkBrowser.open is not allowed; only LinkBrowser.browse (Hub wiki, 2026-10-05)"},
+		{"\\bDesktop\\.getDesktop\\(", "Desktop is not allowed, also through a wildcard import; use LinkBrowser.browse (Hub wiki, 2026-10-05)"},
+		{"\\.setCanSendPackets\\(", "a script that sends packets acts for the player and forces manual review (Hub wiki, 2026-10-05)"},
 		{"addAWTEventListener", "JVM-wide input hooks are not allowed; use KeyManager (shared rules)"},
 		{"System\\.(out|err)\\.", "system i/o, use a logger instead (review bot, plugin-hub#17265)"},
 		{"System\\.getenv\\(", "environment access is not allowed (Hub review list)"},
@@ -165,6 +170,16 @@ public class HubRulesTest
 		assertEquals(1, violations("import java.lang.reflect.Method;\nclass X {}").size());
 		assertEquals(1, violations("class X { void f() throws Exception { Thread.sleep(10); } }").size());
 		assertEquals(1, violations("class X { Object g = new Gson(); }").size());
+		// the Hub wiki's list as of 2026-12-09
+		assertEquals(1, violations("class X { Object r = new Robot(); }").size());
+		assertEquals(1, violations("import java.lang.management.ManagementFactory;\nclass X {}").size());
+		assertEquals(1, violations("import com.sun.jna.Native;\nclass X {}").size());
+		assertEquals(1, violations("class X { void f() { LinkBrowser.open(p); LinkBrowser.browse(u); } }").size());
+		assertEquals(1, violations("class X { Object d = Desktop.getDesktop(); }").size());
+		assertEquals(1, violations("class X { void f() { b.setCanSendPackets(true); } }").size());
+		assertEquals(1, violations("class X { String h = System.getenv(k); }").size());
+		// TypeToken is in a package named reflect, but is not reflection (RuneLite maintainers, plugin-hub#10071)
+		assertTrue(violations("class X { Object t = new TypeToken<java.util.List<String>>() {}; }").isEmpty());
 		// ...and ignores the same words in comments and strings.
 		assertTrue(violations("// Thread.sleep( is forbidden\nclass X { String s = \"new Gson(\"; }").isEmpty());
 	}
