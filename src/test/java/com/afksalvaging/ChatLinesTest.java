@@ -11,7 +11,6 @@ import net.runelite.api.MessageNode;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotEquals;
 
 public class ChatLinesTest
 {
@@ -30,11 +29,10 @@ public class ChatLinesTest
 	}
 
 	@Test
-	public void eachChatboxGetsItsOwnBlue()
+	public void darkRedOnTheParchmentAndYellowOnTheTransparentChatbox()
 	{
-		assertEquals("<col=" + Palette.CHAT_TIP + ">Hi</col>", ChatLines.format("Hi", false));
-		assertEquals("<col=" + Palette.CHAT_TIP_TRANSPARENT + ">Hi</col>", ChatLines.format("Hi", true));
-		assertNotEquals(Palette.CHAT_TIP, Palette.CHAT_TIP_TRANSPARENT);
+		assertEquals("<col=7f0000>Hi</col>", ChatLines.format("Hi", false));
+		assertEquals("<col=ffff00>Hi</col>", ChatLines.format("Hi", true));
 	}
 
 	@Test

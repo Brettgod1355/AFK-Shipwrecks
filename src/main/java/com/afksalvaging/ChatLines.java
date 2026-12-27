@@ -10,15 +10,15 @@ import java.util.Deque;
 import net.runelite.api.MessageNode;
 
 /**
- * The plugin's own chat lines, in a blue that suits the chatbox: dark on the parchment, light on the
- * transparent chatbox, where the dark blue was hard to read (owner, 2026-10-07). The recent lines are
+ * The plugin's own chat lines, in a color that suits the chatbox: dark red on the parchment, yellow on
+ * the transparent chatbox (owner, 2026-12-27, in place of two blues). The recent lines are
  * kept so they can be re-colored when the player switches transparency or between fixed and
  * resizable.
  */
 final class ChatLines
 {
-	/** How many recent lines are re-colored; older ones have long scrolled out of view. */
-	static final int KEPT = 30;
+	/** How many recent lines are re-colored: as many as the game itself keeps of one type. */
+	static final int KEPT = 100;
 
 	private final Deque<Line> lines = new ArrayDeque<>();
 

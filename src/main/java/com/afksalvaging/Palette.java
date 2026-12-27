@@ -49,7 +49,7 @@ final class Palette
 	static final Color SIDEBAR_IN_LEVEL = new Color(70, 200, 110);
 	static final Color SIDEBAR_BELOW_LEVEL = new Color(200, 110, 110);
 	static final Color SIDEBAR_MARKED = new Color(255, 200, 60);
-	/** The Tips tab's wiki link: the chat lines' blue on the transparent chatbox, readable on the dark sidebar. */
+	/** The Tips tab's wiki link: a light blue, readable on the dark sidebar. */
 	static final Color SIDEBAR_LINK = new Color(0x80, 0xC0, 0xFF);
 
 	/** The empty-hook guide's flashing boxes: bright neon green (owner, 2026-10-07). */
@@ -58,10 +58,10 @@ final class Palette
 	static final Color GUIDE_STATION = new Color(255, 170, 40);
 	/** The salvage highlight on a hook: the same green as the empty-hook guide, since both mean "a hook". */
 	static final Color GUIDE_HOOK = HOOK_GUIDE;
-	/** The chat lines' color on the parchment chatbox, as a {@code <col=>} tag value (30, 90, 168). */
-	static final String CHAT_TIP = "1e5aa8";
-	/** The chat lines' color on the transparent chatbox, where the dark blue is hard to read (128, 192, 255). */
-	static final String CHAT_TIP_TRANSPARENT = "80c0ff";
+	/** The chat lines' color on the parchment chatbox, as a {@code <col=>} tag value: dark red (127, 0, 0). */
+	static final String CHAT_TIP = "7f0000";
+	/** The chat lines' color on the transparent chatbox: yellow, readable over whatever is behind it (255, 255, 0). */
+	static final String CHAT_TIP_TRANSPARENT = "ffff00";
 
 	private Palette()
 	{
