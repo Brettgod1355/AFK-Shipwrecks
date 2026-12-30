@@ -518,11 +518,11 @@ public interface AfkSalvagingConfig extends Config
 		keyName = "fullHoldWhen",
 		name = "Alert when",
 		description = "When the full-hold alert and the early warning go out.<br>"
-			+ "Always: as soon as the hold fills. Crew on a hook: only while<br>"
-			+ "a crewmate is on a hook, since a full hold stops them; alone,<br>"
-			+ "you fill your inventory, not the hold. Inventory full: only<br>"
-			+ "once your inventory is full too. Crew or inventory: either<br>"
-			+ "one. A held-back alert goes out the moment it applies.",
+			+ "Always: as soon as the hold fills. Crew or inventory: while a<br>"
+			+ "crewmate is on a hook, since a full hold stops them, or once<br>"
+			+ "your inventory is full; alone, you fill your inventory, not<br>"
+			+ "the hold. Inventory full: only once your inventory is full<br>"
+			+ "too. A held-back alert goes out the moment it applies.",
 		section = CARGO_FULL,
 		position = 2
 	)

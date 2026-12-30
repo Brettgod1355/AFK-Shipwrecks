@@ -12,9 +12,8 @@ package com.afksalvaging;
 public enum FullHoldWhen
 {
 	ALWAYS("Always"),
-	CREW_ON_HOOK("Crew on a hook"),
-	INVENTORY_FULL("Inventory full"),
-	CREW_OR_INVENTORY("Crew or inventory");
+	CREW_OR_INVENTORY("Crew or inventory"),
+	INVENTORY_FULL("Inventory full");
 
 	private final String label;
 
@@ -28,12 +27,10 @@ public enum FullHoldWhen
 	{
 		switch (this)
 		{
-			case CREW_ON_HOOK:
-				return crewOnHooks > 0;
-			case INVENTORY_FULL:
-				return inventoryFull;
 			case CREW_OR_INVENTORY:
 				return crewOnHooks > 0 || inventoryFull;
+			case INVENTORY_FULL:
+				return inventoryFull;
 			default:
 				return true;
 		}

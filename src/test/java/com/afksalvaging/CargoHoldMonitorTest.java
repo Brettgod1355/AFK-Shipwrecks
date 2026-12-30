@@ -399,12 +399,11 @@ public class CargoHoldMonitorTest
 	public void whenAFullHoldMatters()
 	{
 		assertTrue(FullHoldWhen.ALWAYS.matters(0, false));
-		assertFalse("alone, inventory not full", FullHoldWhen.CREW_ON_HOOK.matters(0, true));
-		assertTrue(FullHoldWhen.CREW_ON_HOOK.matters(1, false));
-		assertFalse(FullHoldWhen.INVENTORY_FULL.matters(2, false));
+		assertFalse("alone, inventory not full", FullHoldWhen.CREW_OR_INVENTORY.matters(0, false));
+		assertTrue("crew on a hook", FullHoldWhen.CREW_OR_INVENTORY.matters(1, false));
+		assertTrue("alone, inventory full", FullHoldWhen.CREW_OR_INVENTORY.matters(0, true));
+		assertFalse("crew on a hook, inventory not full", FullHoldWhen.INVENTORY_FULL.matters(2, false));
 		assertTrue(FullHoldWhen.INVENTORY_FULL.matters(0, true));
-		assertFalse(FullHoldWhen.CREW_OR_INVENTORY.matters(0, false));
-		assertTrue(FullHoldWhen.CREW_OR_INVENTORY.matters(1, false));
-		assertTrue(FullHoldWhen.CREW_OR_INVENTORY.matters(0, true));
+		assertTrue(FullHoldWhen.INVENTORY_FULL.matters(2, true));
 	}
 }
