@@ -514,6 +514,23 @@ public interface AfkSalvagingConfig extends Config
 		return 0;
 	}
 
+	@ConfigItem(
+		keyName = "fullHoldWhen",
+		name = "Alert when",
+		description = "When the full-hold alert and the early warning go out.<br>"
+			+ "Always: as soon as the hold fills. Crew on a hook: only while<br>"
+			+ "a crewmate is on a hook, since a full hold stops them; alone,<br>"
+			+ "you fill your inventory, not the hold. Inventory full: only<br>"
+			+ "once your inventory is full too. Crew or inventory: either<br>"
+			+ "one. A held-back alert goes out the moment it applies.",
+		section = CARGO_FULL,
+		position = 2
+	)
+	default FullHoldWhen fullHoldWhen()
+	{
+		return FullHoldWhen.ALWAYS;
+	}
+
 	// ---- Full hold: the early warning (its own section until 2.1) ----
 
 	@ConfigItem(
@@ -523,7 +540,7 @@ public interface AfkSalvagingConfig extends Config
 			+ "completely full: 5 by default. 0 turns the early warning<br>"
 			+ "off.",
 		section = CARGO_FULL,
-		position = 2
+		position = 3
 	)
 	@Range(min = 0, max = 239)
 	default int warnSlotsRemaining()
@@ -540,7 +557,7 @@ public interface AfkSalvagingConfig extends Config
 			+ "banner still show; the full alert always uses the Cargo full<br>"
 			+ "settings.",
 		section = CARGO_FULL,
-		position = 3
+		position = 4
 	)
 	default boolean earlyWarningSound()
 	{

@@ -116,6 +116,8 @@ public final class AfkSession
 		public boolean boostWarnBefore = true;
 		/** Say so once the crew have stopped because the boost wore off (2.0's warning). */
 		public boolean boostWarnAfter = true;
+		/** When a full or nearly full hold is worth an alert. */
+		public FullHoldWhen fullHoldWhen = FullHoldWhen.ALWAYS;
 	}
 
 	/** A hook on the boat as the client sees it right now. */
@@ -1333,7 +1335,8 @@ public final class AfkSession
 		// Alerts.
 		// Under way on the own boat: the full-hold repeats wait until it stands still again (owner, 2026-10-12).
 		boolean underWay = aboard && !parked;
-		CargoHoldMonitor.Level alert = monitor.poll(now, settings.warnSlotsRemaining, settings.repeatFullMillis, underWay);
+		boolean held = !settings.fullHoldWhen.matters(hookSlots.size(), inventoryFull);
+		CargoHoldMonitor.Level alert = monitor.poll(now, settings.warnSlotsRemaining, settings.repeatFullMillis, underWay, held);
 		if (alert == CargoHoldMonitor.Level.FULL)
 		{
 			notices.add(Notice.HOLD_FULL);

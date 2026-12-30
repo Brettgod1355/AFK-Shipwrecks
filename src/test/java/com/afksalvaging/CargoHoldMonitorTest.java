@@ -359,4 +359,52 @@ public class CargoHoldMonitorTest
 		assertFalse(monitor.isFullByEstimate());
 		assertFalse(monitor.isConfirmedFull());
 	}
+
+	@Test
+	public void heldAlertsGoOutTheMomentTheyMatter()
+	{
+		monitor.setCapacity(40);
+		monitor.setUsed(40);
+		assertNull("held: nothing goes out", monitor.poll(0, 0, 10_000, false, true));
+		assertNull("held: no repeats either", monitor.poll(20_000, 0, 10_000, false, true));
+		assertEquals("matters now: the alert goes out at once", Level.FULL, monitor.poll(20_001, 0, 10_000, false, false));
+		assertNull(monitor.poll(25_000, 0, 10_000, false, false));
+		assertEquals("then repeats as set", Level.FULL, monitor.poll(30_001, 0, 10_000, false, false));
+	}
+
+	@Test
+	public void eachTimeItStartsToMatterItAlertsAgain()
+	{
+		monitor.setCapacity(40);
+		monitor.setUsed(40);
+		assertEquals("inventory filled", Level.FULL, monitor.poll(0, 0, NO_REPEAT, false, false));
+		assertNull("no repeat while it still matters", monitor.poll(1, 0, NO_REPEAT, false, false));
+		assertNull("inventory emptied: held", monitor.poll(2, 0, NO_REPEAT, false, true));
+		assertEquals("inventory full again, hold still full", Level.FULL, monitor.poll(3, 0, NO_REPEAT, false, false));
+	}
+
+	@Test
+	public void theEarlyWarningIsHeldTheSameWay()
+	{
+		monitor.setCapacity(40);
+		monitor.setUsed(36);
+		assertNull(monitor.poll(0, 5, NO_REPEAT, false, true));
+		assertEquals(Level.NEARLY_FULL, monitor.poll(1, 5, NO_REPEAT, false, false));
+		monitor.setUsed(40);
+		assertNull("filling while held says nothing", monitor.poll(2, 5, NO_REPEAT, false, true));
+		assertEquals(Level.FULL, monitor.poll(3, 5, NO_REPEAT, false, false));
+	}
+
+	@Test
+	public void whenAFullHoldMatters()
+	{
+		assertTrue(FullHoldWhen.ALWAYS.matters(0, false));
+		assertFalse("alone, inventory not full", FullHoldWhen.CREW_ON_HOOK.matters(0, true));
+		assertTrue(FullHoldWhen.CREW_ON_HOOK.matters(1, false));
+		assertFalse(FullHoldWhen.INVENTORY_FULL.matters(2, false));
+		assertTrue(FullHoldWhen.INVENTORY_FULL.matters(0, true));
+		assertFalse(FullHoldWhen.CREW_OR_INVENTORY.matters(0, false));
+		assertTrue(FullHoldWhen.CREW_OR_INVENTORY.matters(1, false));
+		assertTrue(FullHoldWhen.CREW_OR_INVENTORY.matters(0, true));
+	}
 }

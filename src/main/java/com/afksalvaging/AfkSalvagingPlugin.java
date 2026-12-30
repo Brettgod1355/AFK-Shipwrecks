@@ -1121,6 +1121,7 @@ public class AfkSalvagingPlugin extends Plugin
 		AfkSession.Settings settings = session.settings();
 		settings.warnSlotsRemaining = config.warnSlotsRemaining();
 		settings.repeatFullMillis = config.repeatSeconds() * 1000L;
+		settings.fullHoldWhen = config.fullHoldWhen();
 		settings.graceMillis = config.reminderGraceSeconds() * 1000L;
 		settings.repeatReminderMillis = config.reminderRepeatSeconds() * 1000L;
 		settings.salvagingWorld = salvagingWorld;

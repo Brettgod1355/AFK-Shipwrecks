@@ -269,8 +269,18 @@ public final class CargoHoldMonitor
 	 */
 	public Level poll(long now, int warnSlots, long repeatMillis, boolean repeatsPaused)
 	{
+		return poll(now, warnSlots, repeatMillis, repeatsPaused, false);
+	}
+
+	/**
+	 * Like {@link #poll(long, int, long, boolean)}, with every alert held back while {@code held}: the full hold does not
+	 * matter yet ({@link FullHoldWhen}). Nothing counts as alerted while held, so the alert goes out on the first poll
+	 * after it matters again, and again each time it starts to matter, such as each time the inventory fills.
+	 */
+	public Level poll(long now, int warnSlots, long repeatMillis, boolean repeatsPaused, boolean held)
+	{
 		Level current = level(warnSlots);
-		if (current == Level.OK)
+		if (current == Level.OK || held)
 		{
 			alerted = Level.OK;
 			return null;
