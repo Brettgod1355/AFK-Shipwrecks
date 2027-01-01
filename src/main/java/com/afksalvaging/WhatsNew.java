@@ -26,9 +26,9 @@ public final class WhatsNew
 	 * plugins, after GOTR Autopilot). Leave it empty for a release not worth a word and nothing is said.
 	 */
 	static final String[] NOTES = {
-		"New in Full hold: Alert when, to pick when it alerts you.",
-		"Crew or inventory: quiet alone until your inventory fills.",
-		"Inventory full: waits until your inventory is full too.",
+		"New: choose when a full cargo hold alerts you.",
+		"Salvaging alone? It can wait until your inventory is full.",
+		"Find it in the settings: Full hold, then Alert when.",
 	};
 	static final int MAX_NOTES = 7;
 	/** The longest line that fits the chatbox without wrapping, with its "* ". */
