@@ -517,7 +517,7 @@ public interface AfkSalvagingConfig extends Config
 	@ConfigItem(
 		keyName = "fullHoldWhen",
 		name = "Alert when",
-		description = "When the full-hold alert and the early warning go out.<br>"
+		description = "When the full-hold alert, its banner and the early warning show.<br>"
 			+ "Always: as soon as the hold fills. Crew or inventory: while a<br>"
 			+ "crewmate is on a hook, since a full hold stops them, or once<br>"
 			+ "your inventory is full; alone, you fill your inventory, not<br>"

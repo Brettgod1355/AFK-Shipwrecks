@@ -1368,7 +1368,8 @@ public class AfkSalvagingPlugin extends Plugin
 		{
 			return CargoHoldMonitor.Level.OK;
 		}
-		CargoHoldMonitor.Level level = session.monitor().level(config.warnSlotsRemaining());
+		CargoHoldMonitor.Level level = session.view().holdAlertHeld ? CargoHoldMonitor.Level.OK
+			: session.monitor().level(config.warnSlotsRemaining());
 		int seconds = config.bannerSeconds();
 		if (level == CargoHoldMonitor.Level.OK && testAlertAt > 0
 			&& now - testAlertAt < (seconds > 0 ? seconds : TEST_BANNER_SECONDS) * 1000L)

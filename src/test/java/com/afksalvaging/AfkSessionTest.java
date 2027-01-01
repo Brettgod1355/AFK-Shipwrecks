@@ -224,6 +224,27 @@ public class AfkSessionTest
 	}
 
 	@Test
+	public void alertWhenHoldsTheBannerBackWithTheAlert()
+	{
+		session.settings().fullHoldWhen = FullHoldWhen.CREW_OR_INVENTORY;
+		session.holdCount(240, tick);
+		assertTrue("alone with room in the inventory", tick().holdAlertHeld);
+		assertFalse(notices.contains(Notice.HOLD_FULL));
+		session.inventoryChanged(28, 20, Collections.singleton(ShipwreckType.MERCHANT), tick);
+		assertFalse("the inventory filled", tick().holdAlertHeld);
+		assertTrue(notices.contains(Notice.HOLD_FULL));
+		session.inventoryChanged(20, 12, Collections.singleton(ShipwreckType.MERCHANT), tick);
+		assertTrue("room again", tick().holdAlertHeld);
+		twoCrewOnHooks();
+		assertFalse("a full hold stops the crew", tick().holdAlertHeld);
+
+		session.settings().fullHoldWhen = FullHoldWhen.INVENTORY_FULL;
+		assertTrue("crew or not", tick().holdAlertHeld);
+		session.settings().fullHoldWhen = FullHoldWhen.ALWAYS;
+		assertFalse(tick().holdAlertHeld);
+	}
+
+	@Test
 	public void twoCrewGiveACountdownFromTheFirstTick()
 	{
 		twoCrewOnHooks();

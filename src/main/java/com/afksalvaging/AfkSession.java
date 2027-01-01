@@ -211,6 +211,8 @@ public final class AfkSession
 		 * out of the cargo hold to sort (the dimmer's "Undim when inventory full", owner 2026-11-03).
 		 */
 		public boolean inventoryFullFromHook;
+		/** "Alert when" holds the hold alerts back right now, and the hold banner with them (owner, 2027-01-01). */
+		public boolean holdAlertHeld;
 		/** Aboard, and the boat has stood still for {@link #PARKED_TICKS}. */
 		public boolean parked;
 		public boolean playerAtHook;
@@ -1533,6 +1535,7 @@ public final class AfkSession
 		view.crewOnHooks = roster.onHooks(tick);
 		view.crewSalvaging = crewRolling && !crewStalled && !hazardous;
 		view.inventoryFullFromHook = inventoryFilledAtHook;
+		view.holdAlertHeld = held;
 		view.parked = aboard && parked;
 		view.playerAtHook = playerAtHook;
 		view.emptyHooks = HookWatch.emptyHooks(boat.hookCount(), hookSlots.size(), playerAtHook);
