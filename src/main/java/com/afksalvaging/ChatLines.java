@@ -49,7 +49,11 @@ final class ChatLines
 	{
 		for (Line line : lines)
 		{
-			line.node.setValue(format(line.text, transparent));
+			// The game reuses a message after 100 more of its type: by then it is someone else's, under a new id.
+			if (line.node.getId() == line.id)
+			{
+				line.node.setValue(format(line.text, transparent));
+			}
 		}
 	}
 
@@ -66,11 +70,13 @@ final class ChatLines
 	private static final class Line
 	{
 		final MessageNode node;
+		final int id;
 		final String text;
 
 		Line(MessageNode node, String text)
 		{
 			this.node = node;
+			this.id = node.getId();
 			this.text = text;
 		}
 	}

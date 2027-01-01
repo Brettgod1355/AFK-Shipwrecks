@@ -17,6 +17,11 @@ public class ChatLinesTest
 	/** A message node that only remembers its value. */
 	private static MessageNode node(AtomicReference<String> value)
 	{
+		return node(value, new AtomicReference<>(1));
+	}
+
+	private static MessageNode node(AtomicReference<String> value, AtomicReference<Integer> id)
+	{
 		return (MessageNode) Proxy.newProxyInstance(MessageNode.class.getClassLoader(), new Class<?>[]{MessageNode.class},
 			(proxy, method, args) ->
 			{
@@ -24,7 +29,7 @@ public class ChatLinesTest
 				{
 					value.set((String) args[0]);
 				}
-				return method.getName().equals("getValue") ? value.get() : null;
+				return method.getName().equals("getId") ? id.get() : method.getName().equals("getValue") ? value.get() : null;
 			});
 	}
 
@@ -53,6 +58,19 @@ public class ChatLinesTest
 		assertEquals(ChatLines.format("Auto route", true), value.get());
 		lines.recolor(false);
 		assertEquals(ChatLines.format("Auto route", false), value.get());
+	}
+
+	@Test
+	public void aMessageTheGameHasReusedIsLeftAlone()
+	{
+		ChatLines lines = new ChatLines();
+		AtomicReference<String> value = new AtomicReference<>();
+		AtomicReference<Integer> id = new AtomicReference<>(7);
+		lines.remember(node(value, id), "Auto route");
+		id.set(150);
+		value.set("You catch a shark.");
+		lines.recolor(true);
+		assertEquals("You catch a shark.", value.get());
 	}
 
 	@Test
