@@ -1,0 +1,43 @@
+# Runs the tests on Windows and keeps a picture of the favorite stars and the timer text as drawn there
+# (Actions > Windows > the run > Artifacts > windows-symbols).
+name: Windows
+
+on:
+  push:
+    branches: [main, 'staging-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: gradle
+      - name: Build and test
+        run: ./gradlew --no-daemon test build
+      - name: Upload the picture
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: windows-symbols
+          path: build/symbols.png
+          if-no-files-found: error
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-results-windows
+          path: build/reports/tests/test
+          if-no-files-found: ignore
