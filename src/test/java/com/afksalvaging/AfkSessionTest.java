@@ -263,6 +263,40 @@ public class AfkSessionTest
 	}
 
 	@Test
+	public void aHopDoesNotRepeatTheHoldAlert()
+	{
+		assertTrue("no banner before the first tick has decided", session.view().holdAlertHeld);
+		session.settings().fullHoldWhen = FullHoldWhen.INVENTORY_FULL;
+		session.holdCount(240, tick);
+		session.inventoryChanged(28, 20, Collections.singleton(ShipwreckType.MERCHANT), tick);
+		tick();
+		assertEquals(1, Collections.frequency(notices, Notice.HOLD_FULL));
+
+		session.worldHopped();
+		ownBoat = false;
+		ticks(3);
+		ownBoat = true;
+		ticks(3);
+		assertEquals("the boat took a few ticks to load", 1, Collections.frequency(notices, Notice.HOLD_FULL));
+
+		session.inventoryChanged(20, 12, Collections.singleton(ShipwreckType.MERCHANT), tick);
+		tick();
+		session.inventoryChanged(28, 20, Collections.singleton(ShipwreckType.MERCHANT), tick);
+		tick();
+		assertEquals("filled again", 2, Collections.frequency(notices, Notice.HOLD_FULL));
+
+		ownBoat = false;
+		session.inventoryChanged(4, 0, Collections.emptySet(), tick);
+		tick();
+		session.inventoryChanged(28, 0, Collections.emptySet(), tick);
+		ticks(3);
+		assertEquals("refilled ashore", 2, Collections.frequency(notices, Notice.HOLD_FULL));
+		ownBoat = true;
+		ticks(3);
+		assertEquals("and brought aboard", 3, Collections.frequency(notices, Notice.HOLD_FULL));
+	}
+
+	@Test
 	public void twoCrewGiveACountdownFromTheFirstTick()
 	{
 		twoCrewOnHooks();

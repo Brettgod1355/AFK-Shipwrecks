@@ -212,7 +212,7 @@ public final class AfkSession
 		 */
 		public boolean inventoryFullFromHook;
 		/** "Alert when" holds the hold alerts back right now, and the hold banner with them (owner, 2027-01-01). */
-		public boolean holdAlertHeld;
+		public boolean holdAlertHeld = true;
 		/** Aboard, and the boat has stood still for {@link #PARKED_TICKS}. */
 		public boolean parked;
 		public boolean playerAtHook;
@@ -1339,7 +1339,9 @@ public final class AfkSession
 		boolean underWay = aboard && !parked;
 		// Ashore an inventory fills with anything, such as fish, and the hold is not in its way.
 		boolean held = !settings.fullHoldWhen.matters(hookSlots.size(), aboard && inventoryFull);
-		CargoHoldMonitor.Level alert = monitor.poll(now, settings.warnSlotsRemaining, settings.repeatFullMillis, underWay, held);
+		// Off the boat with a full inventory, also for the few ticks it takes to load after a hop, nothing is re-armed.
+		CargoHoldMonitor.Level alert = held && !aboard && inventoryFull ? null
+			: monitor.poll(now, settings.warnSlotsRemaining, settings.repeatFullMillis, underWay, held);
 		if (alert == CargoHoldMonitor.Level.FULL)
 		{
 			notices.add(Notice.HOLD_FULL);
