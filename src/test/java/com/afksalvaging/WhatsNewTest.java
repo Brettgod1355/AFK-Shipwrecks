@@ -48,32 +48,43 @@ public class WhatsNewTest
 	}
 
 	@Test
-	public void anUpdateSaysOneLineWithTheVersionAndTheNote()
+	public void anUpdateSaysATitleAndALineForEachNote()
 	{
-		String line = WhatsNew.message("1.9", true);
-		assertTrue(line, line.startsWith("AFK Shipwrecks updated to " + WhatsNew.VERSION + ": "));
-		assertTrue(line, line.endsWith(WhatsNew.NOTE + "."));
-		assertFalse("no links in chat", line.contains("http"));
+		assertLines("AFK Shipwrecks updated to " + WhatsNew.VERSION + ":", WhatsNew.NOTES, WhatsNew.message("1.9", true));
 	}
 
 	@Test
 	public void comingFromTheVersionThatKeptNoVersionIsTheRename()
 	{
-		String line = WhatsNew.message(null, true);
-		assertTrue(line, line.startsWith("Cargo Hold Alert is now AFK Shipwrecks " + WhatsNew.VERSION + ": "));
 		// A 1.0 player hears what the rename brought, not only the latest step.
-		assertTrue(line, line.endsWith(WhatsNew.RENAME_NOTE + "."));
+		assertLines("Cargo Hold Alert is now AFK Shipwrecks " + WhatsNew.VERSION + ":", WhatsNew.RENAME_NOTES,
+			WhatsNew.message(null, true));
 	}
 
 	@Test
-	public void theNoteIsOneLineWithoutLinks()
+	public void theMessageFitsTheChatboxWithoutWrapping()
 	{
-		assertFalse(WhatsNew.NOTE.contains("http"));
-		assertFalse(WhatsNew.NOTE.contains("\n"));
-		assertFalse("the full stop is added when it is said", WhatsNew.NOTE.endsWith("."));
-		assertFalse(WhatsNew.RENAME_NOTE.contains("http"));
-		assertFalse(WhatsNew.RENAME_NOTE.contains("\n"));
-		assertFalse(WhatsNew.RENAME_NOTE.endsWith("."));
+		for (String message : new String[]{WhatsNew.message("1.9", true), WhatsNew.message(null, true)})
+		{
+			String[] lines = message.split(ChatLines.BREAK);
+			assertTrue("the chatbox shows eight lines", lines.length <= 1 + WhatsNew.MAX_NOTES);
+			for (String line : lines)
+			{
+				assertTrue(line, line.length() <= WhatsNew.MAX_LINE);
+				assertFalse("no links in chat", line.contains("http"));
+			}
+		}
+	}
+
+	private static void assertLines(String title, String[] notes, String message)
+	{
+		String[] lines = message.split(ChatLines.BREAK);
+		assertEquals(title, lines[0]);
+		assertEquals(1 + notes.length, lines.length);
+		for (int i = 0; i < notes.length; i++)
+		{
+			assertEquals("* " + notes[i], lines[i + 1]);
+		}
 	}
 
 	private static String versionIn(String file, String regex) throws IOException

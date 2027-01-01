@@ -20,11 +20,16 @@ final class ChatLines
 	/** How many recent lines are re-colored: as many as the game itself keeps of one type. */
 	static final int KEPT = 100;
 
+	/** Starts a new line within one chat message. */
+	static final String BREAK = "<br>";
+
 	private final Deque<Line> lines = new ArrayDeque<>();
 
+	/** The text in the chatbox's color, said again after every line break, where the game drops it. */
 	static String format(String text, boolean transparent)
 	{
-		return "<col=" + (transparent ? Palette.CHAT_TIP_TRANSPARENT : Palette.CHAT_TIP) + ">" + text + "</col>";
+		String color = "<col=" + (transparent ? Palette.CHAT_TIP_TRANSPARENT : Palette.CHAT_TIP) + ">";
+		return color + text.replace(BREAK, BREAK + color) + "</col>";
 	}
 
 	void remember(MessageNode node, String text)

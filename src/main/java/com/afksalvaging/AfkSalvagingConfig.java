@@ -1568,8 +1568,8 @@ public interface AfkSalvagingConfig extends Config
 	@ConfigItem(
 		keyName = "updateMessage",
 		name = "Say when updated",
-		description = "One line in chat, once, the first time you log in after the<br>"
-			+ "Plugin Hub has updated the plugin, saying what the new<br>"
+		description = "A short list in chat, once, the first time you log in after<br>"
+			+ "the Plugin Hub has updated the plugin, saying what the new<br>"
 			+ "version brings.",
 		section = CHAT,
 		position = 0

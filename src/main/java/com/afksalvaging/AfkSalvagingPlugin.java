@@ -2053,11 +2053,11 @@ public class AfkSalvagingPlugin extends Plugin
 
 	// ---- Salvage spots: sidebar, double spot boxes ----
 
-	/** The plugin's chat line color as the game's tag wants it: six hex digits, no transparency. */
 	/** A chat line from the plugin, in the color that suits the chatbox as it is now. */
 	private void sayTip(String text)
 	{
-		chatTransparent = isChatTransparent();
+		// Also when no switch was seen, such as one made while logged out.
+		recolorChatLines();
 		MessageNode node = client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", ChatLines.format(text, chatTransparent), null);
 		chatLines.remember(node, text);
 	}

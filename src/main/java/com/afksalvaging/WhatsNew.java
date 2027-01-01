@@ -8,11 +8,11 @@ package com.afksalvaging;
 import java.util.Collection;
 
 /**
- * The one chat line said after the Plugin Hub updates the plugin. The Hub swaps the jar and
+ * The chat message said once after the Plugin Hub updates the plugin: a title, then a line for each note. The Hub swaps the jar and
  * restarts the plugin in place, and the plugin also restarts with the client, so the only way to
  * tell an update from a restart is to remember the last version seen.
  * <p>
- * Bump {@link #VERSION} and rewrite {@link #NOTE} with every release; a test keeps the version in
+ * Bump {@link #VERSION} and rewrite {@link #NOTES} with every release; a test keeps the version in
  * step with the build.
  */
 public final class WhatsNew
@@ -21,17 +21,29 @@ public final class WhatsNew
 	public static final String VERSION = "2.6";
 
 	/**
-	 * One line on what this version brings, no links; a full stop is added when it is said. Leave
-	 * it empty for a release not worth a line (a fix, a wording change) and nothing is said.
+	 * What this version brings, a short sentence each, no links. The message may fill the chatbox's eight lines: the
+	 * title and up to {@link #MAX_NOTES}, none long enough to wrap (owner, 2027-01-01; the same in all of the owner's
+	 * plugins, after GOTR Autopilot). Leave it empty for a release not worth a word and nothing is said.
 	 */
-	public static final String NOTE = "its chat messages are easier to read, on the normal and the transparent chatbox";
+	static final String[] NOTES = {
+		"New in Full hold: Alert when, to pick when it alerts you.",
+		"Crew or inventory: quiet alone until your inventory fills.",
+		"Inventory full: waits until your inventory is full too.",
+		"The plugin's chat messages are easier to read.",
+	};
+	static final int MAX_NOTES = 7;
+	/** The longest line that fits the chatbox without wrapping, with its "* ". */
+	static final int MAX_LINE = 60;
 
 	/**
 	 * What the rename to AFK Shipwrecks brought, said to a Cargo Hold Alert 1.0 player whatever version
-	 * they land on, since {@link #NOTE} only covers the latest step (2.0's note, kept for them in 2.1).
+	 * they land on, since {@link #NOTES} only covers the latest step (2.0's note, kept for them in 2.1).
 	 */
-	public static final String RENAME_NOTE = "hook and crew reminders, wreck timers, loot sorting, and a sidebar of salvaging "
-		+ "spots with routes and docks";
+	static final String[] RENAME_NOTES = {
+		"Hook and crew reminders, and wreck timers.",
+		"Loot sorting, with boxes on your inventory.",
+		"A sidebar of salvaging spots, with routes and docks.",
+	};
 
 	private WhatsNew()
 	{
@@ -57,7 +69,7 @@ public final class WhatsNew
 	}
 
 	/**
-	 * The line to say, or null when nothing changed.
+	 * The message to say, its lines split by {@link ChatLines#BREAK}, or null when nothing changed.
 	 *
 	 * @param lastVersion     the version the plugin last ran as, or null when none was remembered
 	 * @param installedBefore whether Cargo Hold Alert 1.0 was used here (see {@link #usedBefore}),
@@ -73,13 +85,19 @@ public final class WhatsNew
 		if (lastVersion == null || lastVersion.isEmpty())
 		{
 			return installedBefore
-				? "Cargo Hold Alert is now AFK Shipwrecks " + VERSION + ": " + RENAME_NOTE + "."
+				? lines("Cargo Hold Alert is now AFK Shipwrecks " + VERSION + ":", RENAME_NOTES)
 				: null;
 		}
-		if (NOTE.isEmpty())
+		return NOTES.length == 0 ? null : lines("AFK Shipwrecks updated to " + VERSION + ":", NOTES);
+	}
+
+	private static String lines(String title, String[] notes)
+	{
+		StringBuilder message = new StringBuilder(title);
+		for (String note : notes)
 		{
-			return null;
+			message.append(ChatLines.BREAK).append("* ").append(note);
 		}
-		return "AFK Shipwrecks updated to " + VERSION + ": " + NOTE + ".";
+		return message.toString();
 	}
 }

@@ -36,6 +36,13 @@ public class ChatLinesTest
 	}
 
 	@Test
+	public void theColorIsSaidAgainOnEveryLine()
+	{
+		assertEquals("<col=7f0000>New:<br><col=7f0000>* A note</col>", ChatLines.format("New:<br>* A note", false));
+		assertEquals("<col=ffff00>New:<br><col=ffff00>* A note</col>", ChatLines.format("New:<br>* A note", true));
+	}
+
+	@Test
 	public void switchingTransparencyRecolorsTheLinesAlreadyShown()
 	{
 		ChatLines lines = new ChatLines();
