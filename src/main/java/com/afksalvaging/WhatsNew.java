@@ -29,7 +29,6 @@ public final class WhatsNew
 		"New in Full hold: Alert when, to pick when it alerts you.",
 		"Crew or inventory: quiet alone until your inventory fills.",
 		"Inventory full: waits until your inventory is full too.",
-		"The plugin's chat messages are easier to read.",
 	};
 	static final int MAX_NOTES = 7;
 	/** The longest line that fits the chatbox without wrapping, with its "* ". */
