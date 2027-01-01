@@ -401,7 +401,7 @@ public class AfkSalvagingPlugin extends Plugin
 	private String updateMessage;
 	private final ChatLines chatLines = new ChatLines();
 	/** Chat lines ordering a crewmate onto a hook or to rest, said at a salvaging spot: hidden while the setting is on. */
-	private final Set<Integer> hiddenCrewOrders = new java.util.LinkedHashSet<>();
+	final Set<Integer> hiddenCrewOrders = new java.util.LinkedHashSet<>();
 	private boolean chatTransparent;
 
 	@Provides
@@ -582,11 +582,13 @@ public class AfkSalvagingPlugin extends Plugin
 			case HOPPING:
 				session.worldHopped();
 				forgetBoat();
+				hiddenCrewOrders.clear();
 				loginPending = true;
 				resetBoarding();
 				break;
 			case CONNECTION_LOST:
 				loginPending = true;
+				hiddenCrewOrders.clear();
 				resetBoarding();
 				// No tick runs while disconnected: a player looking away has to see the "Connection lost" box.
 				dimmedNow = false;
@@ -2653,6 +2655,8 @@ public class AfkSalvagingPlugin extends Plugin
 
 	private void clearState()
 	{
+		// A login numbers the chat messages from the start again, so an old id would hide someone else's line.
+		hiddenCrewOrders.clear();
 		dimmedNow = false;
 		session.reset();
 		cargoHoldByWorldView.clear();
