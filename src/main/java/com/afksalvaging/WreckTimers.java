@@ -49,7 +49,7 @@ final class WreckTimers
 			long by = site.sinksBy();
 			if (by >= 0)
 			{
-				return new Timer(by > now ? "Sinks in ≤ " + Durations.countdown(by - now) : "Sinks any moment", true);
+				return new Timer(by > now ? "Sinks in < " + Durations.countdown(by - now) : "Sinks any moment", true);
 			}
 			return new Timer(site.clockWrittenOff() ? "Up - outlived its clock" : "Up - no clock yet", true);
 		}
@@ -76,6 +76,6 @@ final class WreckTimers
 			return new Timer("Sunk", false);
 		}
 		String next = sunk > 1 ? "Sunk - maybe next " : "Sunk - next ";
-		return new Timer(earliest > now ? next + "≤ " + Durations.countdown(earliest - now) : next + "any moment", false);
+		return new Timer(earliest > now ? next + "< " + Durations.countdown(earliest - now) : next + "any moment", false);
 	}
 }

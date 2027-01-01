@@ -486,7 +486,7 @@ public final class WreckTracker
 			return null;
 		}
 		// Past its clock the bound is spent: the rise is due any moment rather than at a time (the
-		// overlay showed "≤ 0:00" before this, owner 2026-10-03).
+		// overlay showed "< 0:00" before this, owner 2026-10-03).
 		return new NextRise(Math.max(0, earliest - now), certain, earliest <= now);
 	}
 

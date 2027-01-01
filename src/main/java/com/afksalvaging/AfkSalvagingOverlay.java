@@ -266,7 +266,7 @@ public class AfkSalvagingOverlay extends OverlayPanel
 				else if (view.nextWreck != null)
 				{
 					// One rises here the moment another in the area sinks; this is the earliest that can be.
-					lines.add(new Line("Next wreck here", (view.nextWreck.certain ? "in ≤ " : "likely in ≤ ")
+					lines.add(new Line("Next wreck here", (view.nextWreck.certain ? "in < " : "likely in < ")
 						+ Durations.countdown(view.nextWreck.withinMillis), amber));
 				}
 				if (timer && estimate.hasWork())
@@ -297,7 +297,7 @@ public class AfkSalvagingOverlay extends OverlayPanel
 			case WRECK_SINKS_FIRST:
 				if (timer)
 				{
-					lines.add(new Line("Wreck sinks in", "≤ " + Durations.countdown(view.countdownMillis), amber));
+					lines.add(new Line("Wreck sinks in", "< " + Durations.countdown(view.countdownMillis), amber));
 					lines.add(new Line("", "you stop then; nobody else is on a hook", dim));
 				}
 				break;
@@ -388,12 +388,12 @@ public class AfkSalvagingOverlay extends OverlayPanel
 		text.append(view.wrecksUp).append(" up");
 		if (view.wreckWindowOverdue)
 		{
-			// Past the clock the bound is spent: say so rather than "≤ 0:00" (review, 2026-10-04).
+			// Past the clock the bound is spent: say so rather than "< 0:00" (review, 2026-10-04).
 			text.append(" - ").append(view.wrecksUp == 1 ? "outliving its clock" : "outliving their clocks");
 		}
 		else if (view.wreckWindowAnchored && view.wreckWindowMillis >= 0)
 		{
-			text.append(" - ").append(view.wrecksUp == 1 ? "sinks in ≤ " : "last sinks in ≤ ")
+			text.append(" - ").append(view.wrecksUp == 1 ? "sinks in < " : "last sinks in < ")
 				.append(Durations.countdown(view.wreckWindowMillis));
 		}
 		return new Line("Wrecks", text.toString(), good);

@@ -928,12 +928,12 @@ public interface AfkSalvagingConfig extends Config
 	@ConfigItem(
 		keyName = "wreckTimers",
 		name = "Timers on wrecks",
-		description = "Write on each wreck in view how long it has left: \"Sinks in<br>"
-			+ "≤ 1:20\" while it is up (in cyan), and on a sunk one when the<br>"
-			+ "next wreck can rise, \"Sunk - next ≤ 0:45\" (in gray; \"maybe<br>"
-			+ "next\" when another sunk site could take it). A wreck's clock<br>"
-			+ "starts only once a boat is seen beside it or your hook rolls<br>"
-			+ "on it; until then it says \"no clock yet\".",
+		description = "Write on each wreck in view the most time it has left, in<br>"
+			+ "cyan while it is up, and on a sunk one the longest until the<br>"
+			+ "next wreck rises, in gray (\"maybe next\" when another sunk<br>"
+			+ "site could take it). A wreck's clock starts only once a boat<br>"
+			+ "is seen beside it or your hook rolls on it; until then it<br>"
+			+ "says \"no clock yet\".",
 		section = SPOTS,
 		position = 1
 	)

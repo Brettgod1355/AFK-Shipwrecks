@@ -1027,7 +1027,8 @@ public class SalvagingSpotPanel extends PluginPanel
 		row.setBackground(spot == picked ? ColorScheme.DARKER_GRAY_HOVER_COLOR : ColorScheme.DARKER_GRAY_COLOR);
 		row.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
 
-		JLabel name = new JLabel((favorite ? "★ " : "") + spot.getSalvageName());
+		JLabel name = new JLabel(spot.getSalvageName());
+		name.setIcon(favorite ? new StarIcon(true) : null);
 		name.setFont(FontManager.getRunescapeBoldFont());
 		name.setForeground(Color.WHITE);
 
@@ -1066,7 +1067,8 @@ public class SalvagingSpotPanel extends PluginPanel
 		map.addActionListener(e -> actions.showOnMap(spot));
 		JButton route = button("Route", "Ask the Shortest Path plugin to draw a route here.");
 		route.addActionListener(e -> actions.routeTo(spot));
-		JButton star = button(favorite ? "★" : "☆", favorite ? "Unpin this spot." : "Pin this spot to the top of every list.");
+		JButton star = button("", favorite ? "Unpin this spot." : "Pin this spot to the top of every list.");
+		star.setIcon(new StarIcon(favorite));
 		if (favorite)
 		{
 			star.setForeground(marked);

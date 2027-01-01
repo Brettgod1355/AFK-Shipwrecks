@@ -44,11 +44,11 @@ public final class SalvagingTips
 				+ "game's code, so an edge may be a tile off. If a hook sits in a box and only one wreck is worked, "
 				+ "tell me."),
 		new Group("Wrecks and timers",
-			"Each wreck in view carries a timer: cyan \"Sinks in ≤\" while it is up, gray on a sunk one for when the "
+			"Each wreck in view carries a timer: cyan for the most it has left while it is up, gray on a sunk one for when the "
 				+ "next can rise (\"maybe next\" when another sunk site could take it).",
 			"A wreck's clock starts only once a boat is seen beside it or your hook rolls on it. Lifetimes are "
 				+ "averages, so past the clock it says \"any moment\".",
-			"While you wait, \"Next wreck here in ≤\" is the earliest another wreck in the area can sink: one rises "
+			"While you wait, \"Next wreck here\" is the earliest another wreck in the area can sink: one rises "
 				+ "here the moment another sinks.",
 			"Wrecks within your level get a box on the tiles they stand on, cyan while up and gray once sunk. \"Mark "
 				+ "wrecks\" picks the tile or the hull outline, the area, both or neither.",

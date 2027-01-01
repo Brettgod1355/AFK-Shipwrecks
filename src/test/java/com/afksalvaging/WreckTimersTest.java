@@ -57,7 +57,7 @@ public class WreckTimersTest
 	{
 		tracker.observe(A, ObjectID.SAILING_MERCHANT_SHIPWRECK, 0);
 		tracker.noteBoatsNear(Collections.singletonList(A), AfkSession.OTHER_BOAT_REACH, 10_000);
-		assertEquals("Sinks in ≤ 3:50", timer(A, 20_000).text);
+		assertEquals("Sinks in < 3:50", timer(A, 20_000).text);
 		assertEquals("Sinks any moment", timer(A, 10_000 + LIFE + 1).text);
 		tracker.forgetStaleClocks(10_000 + LIFE + WreckTracker.CLOCK_GRACE_MILLIS + 1);
 		assertEquals("Up - outlived its clock", timer(A, 10_000 + LIFE + WreckTracker.CLOCK_GRACE_MILLIS + 2).text);
@@ -74,7 +74,7 @@ public class WreckTimersTest
 
 		// The tracker's times are a steady clock that is never 0 in play; 0 means "not seen".
 		tracker.noteBoatsNear(Collections.singletonList(B), AfkSession.OTHER_BOAT_REACH, 1_000);
-		assertEquals("Sunk - next ≤ 3:59", timer(A, 2_000).text);
+		assertEquals("Sunk - next < 3:59", timer(A, 2_000).text);
 		assertEquals("Sunk - next any moment", timer(A, 1_000 + LIFE + 1).text);
 	}
 
@@ -85,6 +85,6 @@ public class WreckTimersTest
 		tracker.observe(C, ObjectID.SAILING_MERCHANT_SHIPWRECK_STUMP, 0);
 		tracker.observe(B, ObjectID.SAILING_MERCHANT_SHIPWRECK, 0);
 		tracker.noteBoatsNear(Collections.singletonList(B), AfkSession.OTHER_BOAT_REACH, 1_000);
-		assertEquals("Sunk - maybe next ≤ 3:59", timer(A, 2_000).text);
+		assertEquals("Sunk - maybe next < 3:59", timer(A, 2_000).text);
 	}
 }
