@@ -1337,7 +1337,8 @@ public final class AfkSession
 		// Alerts.
 		// Under way on the own boat: the full-hold repeats wait until it stands still again (owner, 2026-10-12).
 		boolean underWay = aboard && !parked;
-		boolean held = !settings.fullHoldWhen.matters(hookSlots.size(), inventoryFull);
+		// Ashore an inventory fills with anything, such as fish, and the hold is not in its way.
+		boolean held = !settings.fullHoldWhen.matters(hookSlots.size(), aboard && inventoryFull);
 		CargoHoldMonitor.Level alert = monitor.poll(now, settings.warnSlotsRemaining, settings.repeatFullMillis, underWay, held);
 		if (alert == CargoHoldMonitor.Level.FULL)
 		{

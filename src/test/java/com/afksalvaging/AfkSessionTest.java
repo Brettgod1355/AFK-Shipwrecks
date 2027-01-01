@@ -245,6 +245,24 @@ public class AfkSessionTest
 	}
 
 	@Test
+	public void anInventoryFilledAshoreIsNotTheHolds()
+	{
+		session.settings().fullHoldWhen = FullHoldWhen.INVENTORY_FULL;
+		session.holdCount(240, tick);
+		tick();
+		sailing = false;
+		ownBoat = false;
+		for (int i = 0; i < 3; i++)
+		{
+			session.inventoryChanged(28, 0, Collections.emptySet(), tick);
+			assertTrue("fishing with the boat at the dock", tick().holdAlertHeld);
+			session.inventoryChanged(4, 0, Collections.emptySet(), tick);
+			tick();
+		}
+		assertFalse(notices.contains(Notice.HOLD_FULL));
+	}
+
+	@Test
 	public void twoCrewGiveACountdownFromTheFirstTick()
 	{
 		twoCrewOnHooks();
