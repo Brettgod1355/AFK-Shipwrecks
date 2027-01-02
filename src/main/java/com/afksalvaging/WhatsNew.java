@@ -5,6 +5,7 @@
  */
 package com.afksalvaging;
 
+import java.util.Arrays;
 import java.util.Collection;
 
 /**
@@ -30,6 +31,11 @@ public final class WhatsNew
 		"Salvaging alone? It can wait until your inventory is full.",
 		"Find it in the settings: Full hold, then Alert when.",
 	};
+	/**
+	 * The versions that already said {@link #NOTES}: a player coming from one hears nothing. 2.6.1 is a small fix with no
+	 * message of its own (owner, 2027-01-01), and a player who skipped 2.6 still hears what it brought. Empty it with new notes.
+	 */
+	static final String[] NOTES_SAID_IN = {"2.6"};
 	static final int MAX_NOTES = 7;
 	/** The longest line that fits the chatbox without wrapping, with its "* ". */
 	static final int MAX_LINE = 60;
@@ -87,7 +93,8 @@ public final class WhatsNew
 				? lines("Cargo Hold Alert is now AFK Shipwrecks " + VERSION + ":", RENAME_NOTES)
 				: null;
 		}
-		return NOTES.length == 0 ? null : lines("AFK Shipwrecks updated to " + VERSION + ":", NOTES);
+		boolean heard = Arrays.asList(NOTES_SAID_IN).contains(lastVersion);
+		return NOTES.length == 0 || heard ? null : lines("AFK Shipwrecks updated to " + VERSION + ":", NOTES);
 	}
 
 	private static String lines(String title, String[] notes)

@@ -54,6 +54,16 @@ public class WhatsNewTest
 	}
 
 	@Test
+	public void aPlayerWhoAlreadyHeardTheNotesIsNotToldAgain()
+	{
+		for (String version : WhatsNew.NOTES_SAID_IN)
+		{
+			assertNull(version, WhatsNew.message(version, true));
+		}
+		assertLines("AFK Shipwrecks updated to " + WhatsNew.VERSION + ":", WhatsNew.NOTES, WhatsNew.message("2.5.1", true));
+	}
+
+	@Test
 	public void comingFromTheVersionThatKeptNoVersionIsTheRename()
 	{
 		// A 1.0 player hears what the rename brought, not only the latest step.
