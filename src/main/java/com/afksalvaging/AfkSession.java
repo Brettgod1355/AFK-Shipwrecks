@@ -211,7 +211,7 @@ public final class AfkSession
 		 * out of the cargo hold to sort (the dimmer's "Undim when inventory full", owner 2026-11-03).
 		 */
 		public boolean inventoryFullFromHook;
-		/** "Alert when" holds the hold alerts back right now, and the hold banner with them (owner, 2027-01-01). */
+		/** "Alert when", or being off the own boat, holds the hold alerts back right now, and the hold banner with them (owner, 2027-01-01). */
 		public boolean holdAlertHeld = true;
 		/** Aboard, and the boat has stood still for {@link #PARKED_TICKS}. */
 		public boolean parked;
@@ -1339,9 +1339,17 @@ public final class AfkSession
 		boolean underWay = aboard && !parked;
 		// Ashore an inventory fills with anything, such as fish, and the hold is not in its way.
 		boolean held = !settings.fullHoldWhen.matters(hookSlots.size(), aboard && inventoryFull);
-		// Off the boat with a full inventory, also for the few ticks it takes to load after a hop, nothing is re-armed.
-		CargoHoldMonitor.Level alert = held && !aboard && inventoryFull ? null
-			: monitor.poll(now, settings.warnSlotsRemaining, settings.repeatFullMillis, underWay, held);
+		CargoHoldMonitor.Level alert = null;
+		if (aboard)
+		{
+			alert = monitor.poll(now, settings.warnSlotsRemaining, settings.repeatFullMillis, underWay, held);
+		}
+		else
+		{
+			// Nothing to say off the boat, also for the few ticks it takes to load after a hop. Only room in the
+			// inventory re-arms the alert, so one still full does not give it again on the way back.
+			monitor.ashore(now, settings.warnSlotsRemaining, held && !inventoryFull);
+		}
 		if (alert == CargoHoldMonitor.Level.FULL)
 		{
 			notices.add(Notice.HOLD_FULL);
@@ -1538,7 +1546,7 @@ public final class AfkSession
 		view.crewOnHooks = roster.onHooks(tick);
 		view.crewSalvaging = crewRolling && !crewStalled && !hazardous;
 		view.inventoryFullFromHook = inventoryFilledAtHook;
-		view.holdAlertHeld = held;
+		view.holdAlertHeld = held || !aboard;
 		view.parked = aboard && parked;
 		view.playerAtHook = playerAtHook;
 		view.emptyHooks = HookWatch.emptyHooks(boat.hookCount(), hookSlots.size(), playerAtHook);

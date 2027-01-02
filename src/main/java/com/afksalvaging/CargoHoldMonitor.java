@@ -309,6 +309,22 @@ public final class CargoHoldMonitor
 		return null;
 	}
 
+	/**
+	 * A tick off the boat, in place of {@link #poll}: nothing is announced. A level already announced stays so and a new
+	 * one waits for the boat; the repeat clock restarts, so the first repeat comes a whole interval after boarding.
+	 *
+	 * @param rearm the full hold stopped mattering, so it is announced again once it matters
+	 */
+	public void ashore(long now, int warnSlots, boolean rearm)
+	{
+		Level current = rearm ? Level.OK : level(warnSlots);
+		if (current.compareTo(alerted) < 0)
+		{
+			alerted = current;
+		}
+		lastAlertAt = now;
+	}
+
 	/** Forgets everything, for example when switching boats or logging out. */
 	public void reset()
 	{

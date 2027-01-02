@@ -245,6 +245,89 @@ public class AfkSessionTest
 	}
 
 	@Test
+	public void aFullHoldStaysQuietAshoreWithAlways()
+	{
+		aFullHoldStaysQuietAshore(FullHoldWhen.ALWAYS);
+	}
+
+	@Test
+	public void aFullHoldStaysQuietAshoreWithCrewOrInventory()
+	{
+		aFullHoldStaysQuietAshore(FullHoldWhen.CREW_OR_INVENTORY);
+	}
+
+	@Test
+	public void aFullHoldStaysQuietAshoreWithInventoryFull()
+	{
+		aFullHoldStaysQuietAshore(FullHoldWhen.INVENTORY_FULL);
+	}
+
+	private void aFullHoldStaysQuietAshore(FullHoldWhen when)
+	{
+		session.settings().fullHoldWhen = when;
+		session.settings().repeatFullMillis = 60_000;
+		twoCrewOnHooks();
+		session.inventoryChanged(28, 20, Collections.singleton(ShipwreckType.MERCHANT), tick);
+		session.holdCount(240, tick);
+		assertFalse("the banner shows aboard", tick().holdAlertHeld);
+		assertEquals("alerted aboard", 1, count(Notice.HOLD_FULL));
+
+		sailing = false;
+		ownBoat = false;
+		assertTrue("no banner ashore", tick().holdAlertHeld);
+		ticks(300);
+		assertEquals("no repeats ashore", 1, count(Notice.HOLD_FULL));
+
+		sailing = true;
+		ownBoat = true;
+		assertFalse("the banner is back aboard", tick().holdAlertHeld);
+		ticks(50);
+		assertEquals("stepping aboard is not a new alert", 1, count(Notice.HOLD_FULL));
+		ticks(70);
+		assertEquals("the repeats carry on a whole interval later", 2, count(Notice.HOLD_FULL));
+	}
+
+	@Test
+	public void loggingInAshoreWithAFullHoldWaitsForTheBoat()
+	{
+		sailing = false;
+		ownBoat = false;
+		session.holdCount(240, tick);
+		ticks(5);
+		assertFalse("full", notices.contains(Notice.HOLD_FULL));
+		session.holdCount(237, tick);
+		session.settings().warnSlotsRemaining = 5;
+		ticks(5);
+		assertFalse("nearly full", notices.contains(Notice.HOLD_NEARLY_FULL));
+		session.holdCount(240, tick);
+		sailing = true;
+		ownBoat = true;
+		ticks(3);
+		assertEquals("told once aboard", 1, count(Notice.HOLD_FULL));
+	}
+
+	@Test
+	public void aHoldRefilledAshoreIsToldAgainAboard()
+	{
+		session.settings().warnSlotsRemaining = 5;
+		session.holdCount(240, tick);
+		tick();
+		assertEquals(1, count(Notice.HOLD_FULL));
+		sailing = false;
+		ownBoat = false;
+		session.holdCount(237, tick);
+		tick();
+		session.holdCount(240, tick);
+		tick();
+		assertEquals(1, count(Notice.HOLD_FULL));
+		sailing = true;
+		ownBoat = true;
+		ticks(3);
+		assertEquals(2, count(Notice.HOLD_FULL));
+		assertEquals(0, count(Notice.HOLD_NEARLY_FULL));
+	}
+
+	@Test
 	public void anInventoryFilledAshoreIsNotTheHolds()
 	{
 		session.settings().fullHoldWhen = FullHoldWhen.INVENTORY_FULL;
@@ -1127,9 +1210,13 @@ public class AfkSessionTest
 		AfkSession.View view = ticks(60);
 		assertEquals(State.NOT_SAILING, view.estimate.getState());
 		assertTrue(notices.isEmpty());
-		// The full-hold safety net from a crewmate's line still works there.
+		// A crewmate's line about the full hold waits for the own boat. On another's boat the plugin gives its own alert and
+		// never passes the line on (holdReportedFull).
 		session.fullLine();
-		ticks(1);
+		ticks(5);
+		assertEquals(0, count(Notice.HOLD_FULL));
+		ownBoat = true;
+		ticks(5);
 		assertEquals(1, count(Notice.HOLD_FULL));
 	}
 
