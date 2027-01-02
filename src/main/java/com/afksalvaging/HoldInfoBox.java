@@ -97,10 +97,16 @@ public class HoldInfoBox extends InfoBox
 		return color(view.get(), holdLevel.get());
 	}
 
+	/** The hold is full and the player is aboard. The level alone stays full ashore, where the box has nothing to say. */
+	private static boolean fullAboard(AfkSession.View v, CargoHoldMonitor.Level level)
+	{
+		return level == CargoHoldMonitor.Level.FULL && v.estimate.getState() != AfkEstimate.State.NOT_SAILING;
+	}
+
 	/** The text's color: red when it is over or blocked, amber when it wants a look, dim when nothing is happening. */
 	static Color color(AfkSession.View v, CargoHoldMonitor.Level level)
 	{
-		if (level == CargoHoldMonitor.Level.FULL)
+		if (fullAboard(v, level))
 		{
 			return Palette.BAD;
 		}
@@ -134,7 +140,7 @@ public class HoldInfoBox extends InfoBox
 	 */
 	static String text(AfkSession.View v, CargoHoldMonitor.Level level)
 	{
-		if (level == CargoHoldMonitor.Level.FULL)
+		if (fullAboard(v, level))
 		{
 			return "Full";
 		}
@@ -175,7 +181,7 @@ public class HoldInfoBox extends InfoBox
 	static String tooltip(AfkSession.View v, CargoHoldMonitor.Level level)
 	{
 		String idle = v.idleWarning ? "; idle logout in " + Durations.countdown(v.idleLogoutMillis) : "";
-		if (level == CargoHoldMonitor.Level.FULL || v.estimate.getState() == AfkEstimate.State.HOLD_FULL)
+		if (fullAboard(v, level) || v.estimate.getState() == AfkEstimate.State.HOLD_FULL)
 		{
 			return "AFK Shipwrecks: the cargo hold is full" + idle;
 		}

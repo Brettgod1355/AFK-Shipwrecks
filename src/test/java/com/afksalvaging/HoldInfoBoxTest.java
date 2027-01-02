@@ -104,6 +104,26 @@ public class HoldInfoBoxTest
 	}
 
 	@Test
+	public void aFullHoldIsOnlyShownAboard()
+	{
+		// The hold stays full while the player is ashore, in a minigame say; the box must not follow them there.
+		AfkSession.View view = new AfkSession.View();
+		view.estimate = AfkEstimate.of(AfkEstimate.State.NOT_SAILING);
+		HoldInfoBox box = new HoldInfoBox(null, 32, () -> view, () -> CargoHoldMonitor.Level.FULL);
+		assertNull(HoldInfoBox.text(view, CargoHoldMonitor.Level.FULL));
+		assertFalse("not drawn ashore", box.render());
+		assertEquals("", box.getText());
+		assertEquals(Palette.TEXT, box.getTextColor());
+		assertFalse(box.getTooltip(), box.getTooltip().contains("full"));
+
+		view.estimate = AfkEstimate.of(AfkEstimate.State.HOLD_FULL);
+		assertTrue("drawn aboard", box.render());
+		assertEquals("Full", box.getText());
+		assertEquals(Palette.BAD, box.getTextColor());
+		assertTrue(box.getTooltip(), box.getTooltip().contains("the cargo hold is full"));
+	}
+
+	@Test
 	public void theCountdownIsTinyAndFullWinsOverEverything()
 	{
 		AfkSession.View view = new AfkSession.View();
