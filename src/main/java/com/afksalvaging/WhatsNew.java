@@ -18,7 +18,7 @@ import java.util.Collection;
 public final class WhatsNew
 {
 	/** The version being run. Must match {@code version} in build.gradle and runelite-plugin.properties. */
-	public static final String VERSION = "2.6";
+	public static final String VERSION = "2.6.1";
 
 	/**
 	 * What this version brings, a short sentence each, no links. The message may fill the chatbox's eight lines: the
